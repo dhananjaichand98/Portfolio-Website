@@ -17,7 +17,8 @@ export default function PhotographyIndexPage() {
           <p className="eyebrow">Photography</p>
           <h1>National Park Field Frames</h1>
           <p className="photo-intro">
-            Collections organized by park. Open any park to view the full set.
+            Open a collection below or{" "}
+            <a href="/national-parks/" className="photo-back-link">explore my national parks map →</a>
           </p>
         </header>
 

@@ -17,7 +17,7 @@ export default function HeroSection({ profile, site }) {
           </a>
         </div>
 
-        <ul className="social-list hero-links" aria-label="Social links">
+        <ul className="social-list hero-links" aria-label="Personal links">
           {profile.socials.map((social) => {
             const external = social.url.startsWith("http");
 
@@ -40,6 +40,9 @@ export default function HeroSection({ profile, site }) {
               </a>
             </li>
           ) : null}
+          <li>
+            <a href="/national-parks/">National Parks Map</a>
+          </li>
         </ul>
       </div>
 
