@@ -689,6 +689,8 @@ figcaption {
 @media (max-width:400px){
   #back {font-size:18px;gap:4px}
   #editPark {font-size:16px}
+  #album .count {font-size:clamp(16px,4.75vw,19px);letter-spacing:0;text-wrap:balance}
+  #album .count::before, #album .count::after {width:1em;margin:0}
 }
 
 .editor code { font-size: .85em; overflow-wrap: anywhere; }

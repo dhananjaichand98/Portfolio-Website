@@ -18,7 +18,7 @@ function showTip(pin, p) {
   hideTip()
   active = pin
   pin.classList.add('active')
-  tooltip.innerHTML = `${p.name}<small>${p.state} · ${p.visited ? 'Visited' : 'Not yet visited'}</small>`
+  tooltip.innerHTML = `${p.name}<small>${p.state} · ${p.status}</small>`
   tooltip.hidden = false
   const r = pin.getBoundingClientRect()
   const x = r.left + r.width / 2 - tooltip.offsetWidth / 2
@@ -293,7 +293,7 @@ function findParks() {
     matches
       .map(
         (p) =>
-          `<a href="#/${p.id}" class="${p.visited ? 'visited' : ''}">${icon(p.id)}<span>${p.name}<small>${p.state}</small></span></a>`,
+          `<a href="#/${p.id}" class="${p.visited ? 'visited' : ''}">${icon(p.id)}<span>${p.name}<small>${p.state}${p.visitMonth ? ' · ' + p.status : ''}</small></span></a>`,
       )
       .join('') || '<p>No matching parks</p>'
   results.scrollTop = 0
@@ -360,7 +360,7 @@ function route() {
     if (previous && restoreFocus) pins[parks.indexOf(previous)].focus({ preventScroll: true })
     return
   }
-  const { name, state, id, photos, visited } = current
+  const { name, state, id, photos, status } = current
   const title =
     id === 'american-samoa' ? 'National Park of American Samoa' : name + ' National Park'
   document.title = title + ' · My National Parks'
@@ -370,7 +370,7 @@ function route() {
       ${window.editPark ? '<button id="editPark">Manage photos</button>' : ''}
     </div>
     <h1 tabindex="-1">${title}</h1>
-    <p class="count">${state} · ${visited ? 'Visited' : 'Not yet visited'}</p>
+    <p class="count">${state} · ${status}</p>
     ${
       photos.length
         ? `<div class="photos">${photos.map((src, i) => `<button data-index="${i}"><img loading="lazy" decoding="async" src="${src.replace(/\.webp$/, '-thumb.webp')}" alt="${name} photograph ${i + 1}"></button>`).join('')}</div>`
